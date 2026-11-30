@@ -150,7 +150,7 @@ def test_end_to_end(tmp_path, cleaning_data_provider, ui_client: Client, source_
 )
 @pytest.mark.parametrize("source_definition", _VAULT_ANSIBLE_SOURCES)
 def test_vault_ansible_endtoend(
-    tmp_path, configured_vault_server, cleaning_data_provider, ui_client: Client, source_definition
+    tmp_path, cleaning_data_provider, ui_client: Client, source_definition
 ):
     """End-to-end test for vault-backed Ansible credential via UI.
 
