@@ -38,7 +38,7 @@ _VAULT_ANSIBLE_SOURCES = list(vault_ansible_sources())
 )
 @pytest.mark.parametrize("source_definition", _VAULT_ANSIBLE_SOURCES)
 def test_ansible_scan_with_vault_credential(
-    configured_vault_server, data_provider, source_definition: SourceOptions
+    qpc_server_config, data_provider, source_definition: SourceOptions
 ):
     """Scan an AAP source using a vault-backed Ansible credential via CLI.
 

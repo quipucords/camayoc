@@ -205,7 +205,7 @@ def sort_and_delete(trash):
         assert response.status_code < 500, response.content
 
 
-def _uses_vault_credential(source_definition):
+def uses_vault_credential(source_definition):
     credentials_by_name = {credential.name: credential for credential in settings.credentials}
     return any(
         isinstance(credentials_by_name.get(name), VaultAnsibleCredentialOptions)
@@ -235,12 +235,10 @@ def scan_names(predicate: Callable[[ScanOptions], bool]) -> list[str]:
 
 def vault_ansible_sources():
     """Yield ansible sources that use a vault-backed credential as pytest params."""
-    credentials_by_name = {credential.name: credential for credential in settings.credentials}
     for source_definition in settings.sources:
         if source_definition.type != "ansible":
             continue
-        credential = credentials_by_name.get(source_definition.credentials[0])
-        if not isinstance(credential, VaultAnsibleCredentialOptions):
+        if not uses_vault_credential(source_definition):
             continue
         yield pytest.param(source_definition, id=source_definition.name)
 
@@ -254,7 +252,7 @@ def end_to_end_sources_names():
     for source_definition in settings.sources:
         if source_definition.type in ("openshift", "rhacs"):
             continue
-        if _uses_vault_credential(source_definition):
+        if uses_vault_credential(source_definition):
             continue
         fixture_id = f"{source_definition.name}-{source_definition.type}"
         yield pytest.param(source_definition.name, id=fixture_id)

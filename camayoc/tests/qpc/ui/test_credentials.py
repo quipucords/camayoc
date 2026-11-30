@@ -140,9 +140,7 @@ def modify_credential_dto(credential_dto: AddCredentialDTO, data_provider):
 
 # FIXME: this never actually deletes in UI (deletion not implemented in page objects)
 @pytest.mark.parametrize("credential_type", get_args(CredentialFormDTO))
-def test_create_credential(
-    optional_vault_server, data_provider, ui_client: Client, credential_type
-):
+def test_create_credential(data_provider, ui_client: Client, credential_type):
     """Create a credential in the quipucords UI.
 
     :id: d9fd61f5-1e8e-4091-b8c5-bc787884c6be
@@ -168,7 +166,7 @@ def test_create_credential(
 
 
 @pytest.mark.parametrize("credential_type", get_args(CredentialFormDTO))
-def test_edit_credential(optional_vault_server, data_provider, ui_client: Client, credential_type):
+def test_edit_credential(data_provider, ui_client: Client, credential_type):
     """Create and then edit a credential in the quipucords UI.
 
     :id: 3a4626ab-c667-41dc-944e-62ac05d51bbe
@@ -203,7 +201,7 @@ def test_edit_credential(optional_vault_server, data_provider, ui_client: Client
     ids=["openshift", "ansible"],
 )
 def test_vault_option_disabled_when_not_configured(
-    unconfigured_vault_server, ui_client: Client, credential_type
+    temporarily_unconfigured_vault, ui_client: Client, credential_type
 ):
     """Verify vault option is visible but disabled when vault is not configured.
 

@@ -51,45 +51,15 @@ def scans(data_provider):
     yield scan_container
 
 
-@pytest.fixture(scope="module")
-def configured_vault_server():
-    """Configure Discovery server vault settings for the test."""
-    setup_qpc()
-    configure_server_vault()
-    yield
-    if settings.hashicorp_vault is None:
-        clear_server_vault()
-
-
 @pytest.fixture
-def unconfigured_vault_server():
-    """Ensure Discovery server vault settings are not configured for the test."""
+def temporarily_unconfigured_vault():
+    """Temporarily remove server vault settings for negative testing, then restore them."""
     setup_qpc()
     clear_server_vault()
     yield
     if settings.hashicorp_vault is not None:
         setup_qpc()
         configure_server_vault()
-
-
-@pytest.fixture(scope="module")
-def optional_vault_server():
-    """Configure Discovery server vault settings when Camayoc knows about a vault.
-
-    Unlike ``configured_vault_server``, this is a no-op when ``hashicorp_vault``
-    is missing from the Camayoc configuration file, so tests that only
-    optionally exercise vault-backed credentials still run. Yields whether the
-    server ended up with a vault configured.
-    """
-    if settings.hashicorp_vault is None:
-        yield False
-        return
-
-    setup_qpc()
-    configure_server_vault()
-    yield True
-    if settings.hashicorp_vault is None:
-        clear_server_vault()
 
 
 @pytest.fixture()
